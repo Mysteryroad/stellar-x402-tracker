@@ -6,7 +6,8 @@
 import { Address, Asset, TransactionBuilder, Networks, scValToNative } from "@stellar/stellar-sdk";
 
 // ---------- Settings ----------
-const FEE_ACCOUNT = "GA6THKUY2XJZOBRFMEQMMEADSCQLCZ2QMQWAWMMDXBTE7SARKAXVH7TL";
+// Pass another account to check it instead:  npm run step-a -- G...
+const FEE_ACCOUNT = process.argv[2] ?? "GA6THKUY2XJZOBRFMEQMMEADSCQLCZ2QMQWAWMMDXBTE7SARKAXVH7TL";
 const USDC_CONTRACT = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
 // The contract for XLM, Stellar's own coin. The library works out its testnet address.
 const XLM_CONTRACT = Asset.native().contractId(Networks.TESTNET);
