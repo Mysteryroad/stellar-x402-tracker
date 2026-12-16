@@ -15,14 +15,20 @@ You need [Node.js](https://nodejs.org) 22.12 or newer. In this folder, run:
 npm install; npm run dev
 ```
 
-Then open the address it prints, normally <http://localhost:5173>. Press `Ctrl+C` to stop.
+Then open the address it prints, normally <http://localhost:5173/stellar-x402-tracker/>. Press `Ctrl+C` to stop.
 There are no keys, accounts or settings to fill in.
 
 | Command | What it does |
 | --- | --- |
 | `npm test` | Checks the counting rules against saved real transactions |
-| `npm run build` | Makes the finished site in `dist/`, ready for any static web host |
+| `npm run build` | Makes the finished site in `dist/` |
 | `npm run step-a -- <account>` | Prints a fee-payer check for one account |
+
+## Publishing
+
+Each change to `main` is tested, built and published to GitHub Pages by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). If a test fails, nothing is published.
+If you rename or fork the repository under another name, change `base` in `vite.config.ts` to match.
 
 ## What it shows
 
@@ -69,7 +75,6 @@ They are listed in [`src/config.ts`](src/config.ts). To track another one, add i
 
 - **Mocked:** nothing on the page. All numbers come from live testnet data. Only the tests use
   saved or made-up data.
-- **Not done:** it is not hosted online yet.
 - **Not done:** the Coinbase accounts were copied on 2026-12-16 and do not update themselves,
   because Coinbase's page does not let other websites read it. Check it now and then.
 - **Not done:** no history beyond 7 days, and no automatic refresh. Use the Refresh button.

@@ -3,5 +3,6 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  base: "./", // lets the built site work from any folder, e.g. GitHub Pages
+  // GitHub Pages serves the site from this folder. It must match the repository name.
+  base: "/stellar-x402-tracker/",
 });
