@@ -6,3 +6,6 @@ node_modules/
 .env.*
 *.pem
 *.key
+
+# Built site (recreated by "npm run build")
+dist/
