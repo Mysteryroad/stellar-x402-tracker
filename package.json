@@ -1,0 +1,17 @@
+{
+  "name": "stellar-x402-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only tracker for x402 agent payments on Stellar testnet",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "step-a": "node scripts/step-a-check.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}
