@@ -11,6 +11,17 @@ export interface TokenSummary {
   perDay: { day: string; count: number }[];
 }
 
+/** How much of the USDC activity comes from a few accounts. Counts payments, not amounts. */
+export interface Concentration {
+  top2: number; // payments received by the 2 busiest recipients
+  top10: number;
+  pairs: number; // different payer-recipient pairs
+  repeatedPairs: number; // pairs with more than REPEAT_THRESHOLD payments
+}
+
+/** A pair "repeats" when it has MORE than this many payments in the period. */
+export const REPEAT_THRESHOLD = 10;
+
 export interface Summary {
   usdc: TokenSummary; // USDC and XLM are never added together
   xlm: TokenSummary;
@@ -18,6 +29,7 @@ export interface Summary {
   selfXlm: TokenSummary;
   distinctPayers: number; // USDC only
   topRecipients: { address: string; count: number; units: bigint }[]; // USDC only
+  concentration: Concentration; // USDC only
   excluded: { otherToken: number; failed: number; notShaped: number; unreadable: number };
 }
 
@@ -59,19 +71,41 @@ export function summarize(allRows: Row[], accounts: string[], days: string[]): S
   const countKind = (kind: Row["kind"]) => rows.filter((row) => row.kind === kind).length;
 
   const usdc = pick("payment", "USDC");
+  const recipients = topRecipients(usdc.rows);
   return {
     usdc,
     xlm: pick("payment", "XLM"),
     selfUsdc: pick("self-payment", "USDC"),
     selfXlm: pick("self-payment", "XLM"),
     distinctPayers: new Set(usdc.rows.map((row) => row.transfer.from)).size,
-    topRecipients: topRecipients(usdc.rows),
+    topRecipients: recipients,
+    concentration: concentration(usdc.rows, recipients),
     excluded: {
       otherToken: countKind("other-token"),
       failed: countKind("failed"),
       notShaped: countKind("not-x402-shaped"),
       unreadable: countKind("unreadable"),
     },
+  };
+}
+
+function concentration(
+  rows: TransferRow[],
+  recipients: Summary["topRecipients"], // busiest first
+): Concentration {
+  const receivedByTop = (n: number) =>
+    recipients.slice(0, n).reduce((sum, recipient) => sum + recipient.count, 0);
+
+  const pairs = new Map<string, number>();
+  for (const { transfer } of rows) {
+    const pair = `${transfer.from} ${transfer.to}`;
+    pairs.set(pair, (pairs.get(pair) ?? 0) + 1);
+  }
+  return {
+    top2: receivedByTop(2),
+    top10: receivedByTop(10),
+    pairs: pairs.size,
+    repeatedPairs: [...pairs.values()].filter((count) => count > REPEAT_THRESHOLD).length,
   };
 }
 

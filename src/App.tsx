@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
 import { DayChart } from "./components/DayChart";
+import { ConcentrationPanel } from "./components/ConcentrationPanel";
 import { HowIdentified } from "./components/HowIdentified";
 import { AccountLink, PaymentTable } from "./components/PaymentTable";
+import { Tile } from "./components/Tile";
 import { TRACKED_ACCOUNTS } from "./config";
 import { formatDay, formatTime, formatUnits, shortAddress } from "./lib/format";
 import { summarize } from "./lib/summary";
@@ -127,6 +129,8 @@ export function App() {
             )}
           </section>
 
+          <ConcentrationPanel concentration={summary.concentration} total={summary.usdc.count} />
+
           <section>
             <h2>Latest 20 USDC payments</h2>
             <PaymentTable rows={summary.usdc.rows.slice(0, 20)} empty="No USDC payments in this period." />
@@ -185,15 +189,5 @@ export function App() {
         </p>
       </section>
     </main>
-  );
-}
-
-function Tile({ label, value, detail }: { label: string; value: string; detail?: string }) {
-  return (
-    <div className="card">
-      <div className="muted">{label}</div>
-      <div className="value">{value}</div>
-      {detail && <div className="muted">{detail}</div>}
-    </div>
   );
 }

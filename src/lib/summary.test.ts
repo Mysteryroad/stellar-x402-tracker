@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Kind, Row, Transfer } from "./classify";
-import { formatUnits } from "./format";
+import { formatShare, formatUnits } from "./format";
 import { summarize, windowDays } from "./summary";
 
 const DAYS = ["2026-12-15", "2026-12-16"];
@@ -61,6 +61,53 @@ test("recipients are ranked by number of payments", () => {
   const rows = [row("1", { to: "big", units: "999" }), row("2"), row("3")];
   const result = summarize(rows, ["FEE"], DAYS).topRecipients;
   expect(result[0]).toEqual({ address: "shop", count: 2, units: 200000n });
+});
+
+test("concentration counts payments to the busiest recipients", () => {
+  // 5 payments to r0, 4 to r1, and 1 each to r2...r10 = 18 payments, 11 recipients
+  const sizes = [5, 4, ...Array<number>(9).fill(1)];
+  const rows = sizes.flatMap((size, r) =>
+    Array.from({ length: size }, (_, i) => row(`${r}-${i}`, { to: `r${r}` })),
+  );
+  expect(summarize(rows, ["FEE"], DAYS).concentration).toEqual({
+    top2: 9,
+    top10: 17,
+    pairs: 11,
+    repeatedPairs: 0,
+  });
+});
+
+test("a pair repeats only with MORE than 10 payments, in the same direction", () => {
+  const many = (name: string, size: number, change: Partial<Transfer> = {}) =>
+    Array.from({ length: size }, (_, i) => row(`${name}-${i}`, change));
+  const result = (rows: Row[]) => summarize(rows, ["FEE"], DAYS).concentration;
+
+  expect(result(many("a", 10))).toMatchObject({ pairs: 1, repeatedPairs: 0 });
+  expect(result(many("a", 11))).toMatchObject({ pairs: 1, repeatedPairs: 1 });
+  const back = many("b", 5, { from: "shop", to: "ann" });
+  expect(result([...many("a", 6), ...back])).toMatchObject({ pairs: 2, repeatedPairs: 0 });
+});
+
+test("concentration ignores XLM, self-payments and double copies", () => {
+  const rows = [
+    row("1"),
+    row("1"),
+    ...Array.from({ length: 11 }, (_, i) => row(`x${i}`, { token: "XLM" })),
+    ...Array.from({ length: 11 }, (_, i) =>
+      row(`s${i}`, { kind: "self-payment", from: "bob", to: "bob" }),
+    ),
+  ];
+  expect(summarize(rows, ["FEE"], DAYS).concentration).toEqual({
+    top2: 1,
+    top10: 1,
+    pairs: 1,
+    repeatedPairs: 0,
+  });
+});
+
+test("shares are shown as percentages, and never divide by zero", () => {
+  expect(formatShare(1, 3)).toBe("33.3%");
+  expect(formatShare(0, 0)).toBe("n/a");
 });
 
 test("the window ends today (UTC)", () => {

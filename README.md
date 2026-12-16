@@ -36,6 +36,8 @@ For the last 7 days (UTC, including today), for all tracked accounts or just one
 
 - number of USDC payments, payments per day, USDC volume, distinct payers and top recipients;
 - the latest 20 USDC payments, with links to the block explorer;
+- concentration: the share of USDC payments going to the 2 and 10 busiest recipients, and how
+  many payer-recipient pairs repeat more than 10 times;
 - XLM transfers of the same shape, in their own section;
 - self-payments (payer = payee), in their own section.
 
@@ -99,7 +101,8 @@ To see how the dashboard's totals match our earlier checks, read
 
 - It cannot prove that a payment used x402. Other apps that cover users' fees can look the same.
 - It tracks three accounts, not all x402 activity on Stellar.
-- Testnet tokens have no real value, and much of the activity is probably testing.
+- Testnet tokens have no real value, and much of the activity is probably testing. The
+  Concentration panel gives a hint of this, not proof.
 - It reads at most 2,000 transactions per account, and shows a warning if that is not enough.
 - It depends on Stellar's free public Horizon service. If that is down, so is new data.
 - Testnet is wiped a few times a year. After that, history starts again from zero.

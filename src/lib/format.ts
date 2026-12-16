@@ -8,6 +8,10 @@ export function formatUnits(units: bigint | string): string {
   return `${whole}.${decimals}`;
 }
 
+/** (1, 3) becomes "33.3%" */
+export const formatShare = (part: number, whole: number) =>
+  whole === 0 ? "n/a" : `${((part / whole) * 100).toFixed(1)}%`;
+
 /** "GC6CSX…YN3K" */
 export const shortAddress = (address: string) => `${address.slice(0, 6)}…${address.slice(-4)}`;
 
