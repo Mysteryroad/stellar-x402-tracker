@@ -13,7 +13,7 @@ export function ConcentrationPanel({ concentration, total }: Props) {
   const { top2, top10, pairs, repeatedPairs } = concentration;
   const number = (value: number) => value.toLocaleString("en-US");
   return (
-    <section>
+    <section className="tone-usdc">
       <h2>Concentration</h2>
       <p>How much of the USDC activity comes from a few accounts. This counts payments, not amounts.</p>
       <div className="tiles">

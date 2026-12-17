@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { DayChart } from "./components/DayChart";
 import { ConcentrationPanel } from "./components/ConcentrationPanel";
 import { HowIdentified } from "./components/HowIdentified";
-import { AccountLink, PaymentTable } from "./components/PaymentTable";
+import { AccountLink, Amount, PaymentTable } from "./components/PaymentTable";
+import { AccountTag } from "./components/Tag";
 import { Tile } from "./components/Tile";
 import { TRACKED_ACCOUNTS } from "./config";
 import { formatDay, formatTime, formatUnits, shortAddress } from "./lib/format";
@@ -39,7 +40,11 @@ export function App() {
   return (
     <main>
       <header>
-        <h1>x402 payments on Stellar testnet</h1>
+        <div className="title">
+          <h1>x402 payments on Stellar testnet</h1>
+          <span className="badge">Testnet</span>
+        </div>
+        <p className="subtitle">Read-only dashboard of x402-shaped payments</p>
         <p>
           Small payments that look like they were made by apps and AI agents using x402, inferred
           from public blockchain data. <a href="#how">How payments are identified</a>
@@ -91,17 +96,17 @@ export function App() {
 
       {state && summary && loaded.length > 0 && (
         <div className={loading ? "refreshing" : undefined}>
-          <section>
+          <section className="tone-usdc">
             <h2>USDC payments</h2>
             <div className="tiles">
               <Tile label="Total USDC payments" value={number(summary.usdc.count)} />
               <Tile label="USDC volume" value={`${formatUnits(summary.usdc.units)} USDC`} />
               <Tile label="Distinct payers" value={number(summary.distinctPayers)} />
             </div>
-            <DayChart title="USDC payments per day" color="var(--usdc)" perDay={summary.usdc.perDay} />
+            <DayChart title="USDC payments per day" unit="Payments" color="var(--usdc)" perDay={summary.usdc.perDay} />
           </section>
 
-          <section>
+          <section className="tone-usdc">
             <h2>Top recipients of USDC</h2>
             {summary.topRecipients.length === 0 ? (
               <p className="muted">No USDC payments in this period.</p>
@@ -120,7 +125,7 @@ export function App() {
                       <tr key={recipient.address}>
                         <td><AccountLink address={recipient.address} /></td>
                         <td className="num">{number(recipient.count)}</td>
-                        <td className="num">{formatUnits(recipient.units)} USDC</td>
+                        <td className="num"><Amount units={recipient.units} token="USDC" /></td>
                       </tr>
                     ))}
                   </tbody>
@@ -131,24 +136,29 @@ export function App() {
 
           <ConcentrationPanel concentration={summary.concentration} total={summary.usdc.count} />
 
-          <section>
+          <section className="tone-usdc">
             <h2>Latest 20 USDC payments</h2>
             <PaymentTable rows={summary.usdc.rows.slice(0, 20)} empty="No USDC payments in this period." />
           </section>
 
-          <section>
+          <section className="tone-xlm">
             <h2>XLM, x402-shaped</h2>
             <p>XLM is Stellar’s own coin. These transfers are not included in any USDC number.</p>
             <div className="tiles">
               <Tile label="XLM transfers" value={number(summary.xlm.count)} />
               <Tile label="XLM volume" value={`${formatUnits(summary.xlm.units)} XLM`} />
             </div>
-            <DayChart title="XLM, x402-shaped: transfers per day" color="var(--xlm)" perDay={summary.xlm.perDay} />
+            <DayChart
+              title="XLM, x402-shaped: transfers per day"
+              unit="Transfers"
+              color="var(--xlm)"
+              perDay={summary.xlm.perDay}
+            />
             <h3>Latest 5</h3>
             <PaymentTable rows={summary.xlm.rows.slice(0, 5)} empty="No XLM transfers in this period." />
           </section>
 
-          <section>
+          <section className="tone-self">
             <h2>Self-payments (not counted above)</h2>
             <p>
               Here the payer and the recipient are the same account. No money changes hands, so these
@@ -176,10 +186,10 @@ export function App() {
 
       <section>
         <h2>Tracked accounts</h2>
-        <ul>
+        <ul className="card accounts">
           {TRACKED_ACCOUNTS.map((a) => (
             <li key={a.address}>
-              <AccountLink address={a.address} /> {a.label} ({a.role})
+              <AccountLink address={a.address} /> <AccountTag label={a.label} /> ({a.role})
             </li>
           ))}
         </ul>

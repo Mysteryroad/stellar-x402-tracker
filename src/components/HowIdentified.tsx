@@ -4,7 +4,7 @@ import type { Summary } from "../lib/summary";
 
 export function HowIdentified({ excluded }: { excluded: Summary["excluded"] }) {
   return (
-    <section id="how">
+    <section id="how" className="card">
       <h2>How payments are identified</h2>
       <p>
         These are <strong>x402-shaped payments inferred from on-chain data, settled through these

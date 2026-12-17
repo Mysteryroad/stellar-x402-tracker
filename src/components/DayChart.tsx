@@ -4,16 +4,17 @@ import { formatDay } from "../lib/format";
 
 interface Props {
   title: string;
+  unit: string; // what the vertical axis counts
   color: string; // a CSS variable from styles.css
   perDay: { day: string; count: number }[];
 }
 
 // Drawing sizes, in SVG units.
 const WIDTH = 560;
-const HEIGHT = 200;
-const LEFT = 44;
-const BOTTOM = 26;
-const TOP = 12;
+const HEIGHT = 256;
+const LEFT = 60;
+const BOTTOM = 54; // day names, then the axis label
+const TOP = 40; // leaves room for the axis label
 
 /** Round axis numbers: the smallest of 1, 2, 5, 10, 20, 50... that needs at most 4 steps. */
 function axisTicks(max: number): number[] {
@@ -23,7 +24,7 @@ function axisTicks(max: number): number[] {
   return Array.from({ length: count + 1 }, (_, i) => i * step);
 }
 
-export function DayChart({ title, color, perDay }: Props) {
+export function DayChart({ title, unit, color, perDay }: Props) {
   const ticks = axisTicks(Math.max(...perDay.map((d) => d.count)));
   const top = ticks[ticks.length - 1];
   const plotHeight = HEIGHT - TOP - BOTTOM;
@@ -37,6 +38,8 @@ export function DayChart({ title, color, perDay }: Props) {
     <figure className="card">
       <figcaption>{title}</figcaption>
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label={title}>
+        <text x={0} y={16}>{unit}</text>
+        <text x={LEFT + (WIDTH - LEFT) / 2} y={HEIGHT - 6} textAnchor="middle">Day (UTC)</text>
         {ticks.map((tick) => (
           <g key={tick}>
             <line className={tick ? "grid" : "baseline"} x1={LEFT} x2={WIDTH} y1={y(tick)} y2={y(tick)} />
@@ -48,12 +51,12 @@ export function DayChart({ title, color, perDay }: Props) {
         {perDay.map(({ day, count }, i) => {
           const x = LEFT + slot * i + (slot - barWidth) / 2;
           const height = y(0) - y(count);
-          const r = Math.min(4, height); // rounded top corners
+          const r = Math.min(6, height); // rounded top corners
           const tip = `${count.toLocaleString("en-US")} on ${dayName(i)}`;
           return (
             <g key={day} className="bar" tabIndex={0} role="img" aria-label={tip}>
               {/* An invisible full-height area, so small bars are easy to point at. */}
-              <rect x={LEFT + slot * i} y={TOP} width={slot} height={plotHeight} fill="transparent" />
+              <rect className="hit" rx={6} x={LEFT + slot * i} y={TOP} width={slot} height={plotHeight} fill="transparent" />
               {count > 0 && (
                 <path
                   fill={color}
@@ -63,7 +66,7 @@ export function DayChart({ title, color, perDay }: Props) {
               <text className="tip" x={x + barWidth / 2} y={Math.max(y(count) - 5, 10)} textAnchor="middle">
                 {count.toLocaleString("en-US")}
               </text>
-              <text x={x + barWidth / 2} y={HEIGHT - 8} textAnchor="middle">
+              <text x={x + barWidth / 2} y={HEIGHT - BOTTOM + 20} textAnchor="middle">
                 {formatDay(day)}
               </text>
             </g>
