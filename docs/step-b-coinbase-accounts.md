@@ -8,7 +8,7 @@ Repeat it with `npm run step-a -- <account>`.
 
 ## Result for the latest 500 transactions of each account
 
-Both cover 2026-12-12 13:41 UTC to 2026-12-16 06:38 UTC.
+As of 2026-12-16. Both cover 2026-12-12 13:41 UTC to 2026-12-16 06:38 UTC.
 
 | | `GC6CSXBV4C6RL3HEDTW57KXYXSSXKAWKGYDEOSATXM3XNKXSR2VRYN3K` (first listed) | `GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET` (second listed) |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Both cover 2026-12-12 13:41 UTC to 2026-12-16 06:38 UTC.
 
 ## The important part: they are the same transactions
 
-All 500 transactions were identical in both lists. The accounts work as a pair:
+All 500 transactions (2026-12-12 13:41 to 2026-12-16 06:38 UTC) were identical in both lists. The accounts work as a pair:
 `GC6CSX...` sends each transaction and `GC5OLU...` pays its fee.
 
 So the dashboard must:
@@ -31,7 +31,7 @@ So the dashboard must:
 
 ## Failed transactions exist
 
-In a longer look (the latest 2,000 transactions, back to 2026-11-01), 5 had failed.
+In a longer look on 2026-12-16 (the latest 2,000 transactions, back to 2026-11-01), 5 had failed.
 A failed transaction moves no money, so the dashboard must not count it as a payment.
 
 ## What this does not prove

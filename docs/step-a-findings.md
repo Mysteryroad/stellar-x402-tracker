@@ -4,7 +4,11 @@ Checked on 2026-12-16 at 06:20 UTC, Stellar **testnet** only.
 Repeat it with `npm install`, then `npm run step-a`. The script always reads the
 newest transactions, so later runs will give different numbers.
 
-## Short answer
+Unless another date is given, every count below is as of that check and covers the account's
+latest 500 transactions, 2026-12-08 15:07 to 2026-12-16 05:44 UTC (about 7.6 days, not the
+dashboard's 7-day window).
+
+## Short answer (as of 2026-12-16, latest 500 transactions)
 
 | Part of the assumption | Verdict |
 | --- | --- |
@@ -69,11 +73,12 @@ Group (b):
 
 ### Warning: most of the USDC transfers are one account paying itself
 
-280 of the 447 USDC transfers are
+As of 2026-12-16, in the latest 500 transactions (from 2026-12-08 15:07 UTC), 280 of the 447
+USDC transfers are
 `GBZXNGUECZQLZK5QZ6KFVHXMIA2HRSZG7USZ2WCIUUWXTMZLK43ZOT4X` sending 0.0001 USDC to
 itself. We don't know why; automated testing is one possible reason.
 
-Without them, 167 of 220 transactions are USDC transfers (**75.9%**). That is still
+Without them, 167 of the remaining 220 transactions in that same period are USDC transfers (**75.9%**). That is still
 "mostly", but a dashboard that counts everything would greatly overstate real activity.
 
 ## Why "likely x402" and not "definitely x402"
@@ -89,7 +94,7 @@ x402 conversation itself happens over the web and leaves no label on the blockch
 - **Whether it is OpenZeppelin's facilitator** ("Built on Stellar"). Its information
   page needs an API key, and we used none.
 - **Why the self-payments happen**, or whether any payment bought something real.
-- **Older behaviour.** The account's history in Horizon goes back to 2026-03-06. We
+- **Older behaviour.** As of 2026-12-16, the account's history in Horizon goes back to 2026-03-06. We
   only checked the latest 500 transactions.
 
 It is **not** one of the accounts listed by Coinbase's public facilitator (next section).
@@ -99,7 +104,8 @@ It is **not** one of the accounts listed by Coinbase's public facilitator (next 
 Coinbase's facilitator publishes its Stellar accounts at
 <https://x402.org/facilitator/supported>. One of them,
 `GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET`, paid the fee in all 50
-recent transactions we looked at: 49 USDC transfers and 1 transfer of another token.
+recent transactions we looked at on 2026-12-16: 49 USDC transfers and 1 transfer of another
+token. We did not record the exact period those 50 cover.
 That gives us an account with a **published** link to x402, which is stronger evidence
 than we have for the candidate.
 
