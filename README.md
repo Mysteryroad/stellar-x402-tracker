@@ -4,8 +4,8 @@ A public, read-only dashboard of payments on the Stellar **test network** that l
 they were made with [x402](https://developers.stellar.org/docs/build/agentic-payments/x402),
 a way for apps and AI agents to pay for web services one request at a time.
 
-**Who it's for:** people building or following agent payments on Stellar who want to see
-activity without reading raw blockchain data.
+**Who it's for:** teams, facilitator operators and analysts following agent payments on Stellar;
+see [Who is this for?](#who-is-this-for) below.
 
 ## Run it
 
@@ -96,6 +96,17 @@ explorer links keep working until testnet is next reset.
 
 To see how the dashboard's totals match our earlier checks, read
 [docs/reconciliation.md](docs/reconciliation.md).
+
+## Who is this for?
+
+Teams building x402-enabled APIs and agent wallets on Stellar can use this
+dashboard to see what small agent-style payments look like on Stellar testnet
+today: how many there are per day, how much USDC moves, and how concentrated
+the activity is among a few recipients, before deciding what to build or
+support. Facilitator operators can compare their own settled payments with what
+the public chain shows by adding their account to src/config.ts and running
+their own copy. Ecosystem analysts and grant reviewers get a neutral, checkable
+view that states what it cannot prove, instead of a headline number.
 
 ## Limits
 
